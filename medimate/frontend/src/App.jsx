@@ -11,10 +11,12 @@ import Comments from './components/Comments.jsx';
 import Dashboard from './components/Dashboard.jsx';
 import Navbar from './components/Navbar.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
+import LandingPage from './pages/LandingPage.jsx';
 
 function App() {
   return (
     <Routes>
+      <Route path="/" element={<LandingPage />} />
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
       
@@ -73,10 +75,8 @@ function App() {
         }
       />
 
-      {/* Redirect root "/" to "/login" */}
-      <Route path="/" element={<Navigate to="/login" />} />
       {/* Optional: catch-all unknown routes */}
-      <Route path="*" element={<Navigate to="/login" />} />
+      <Route path="*" element={<Navigate to="/" />} />
     </Routes>
   );
 }
